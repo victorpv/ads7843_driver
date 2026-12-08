@@ -152,7 +152,7 @@ Point ADS7843 :: getpos(uint8_t *flag)
 			/** sort here */
 			
 			for(k=0; k<ADS7843_READ_TIMES-1; k++){
-				for(j=k+1; j<=ADS7843_READ_TIMES; j++){
+				for(j=k+1; j<ADS7843_READ_TIMES; j++){
 					if(p[k].x > p[j].x){
 						x_tmp = p[j].x;
 						p[j].x=p[k].x;
