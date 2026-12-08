@@ -5,7 +5,7 @@
 
 
 Point::Point(void) {
-  x = y = 0;
+  x = y = z = 0;
 }
 
 Point::Point(uint16_t x0, uint16_t y0, uint16_t z0) {
