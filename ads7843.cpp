@@ -237,6 +237,9 @@ uint8_t ADS7843 :: check_irq(void)
 
 uint8_t ADS7843 :: wr(uint8_t dat)
 {
-	
-
+	/* Empty stub: it used to fall off the end of a function returning
+	   uint8_t, which is undefined behaviour at the call site. Nothing in
+	   the library calls it. */
+	(void)dat;
+	return 0;
 }
