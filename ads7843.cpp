@@ -85,7 +85,7 @@ void ADS7843 :: write(uint8_t dat)
 	SPI.write(dat);
 //  *_cs_port |= cspinmask;
 #else 
-	uint8_t nop;
+	volatile uint8_t nop = 0;
 	digitalWrite(_dclk,LOW);
 	for(int i=0; i<8; i++) {
 		if(dat&0x80)
@@ -117,7 +117,7 @@ uint16_t ADS7843 :: read()
 //Num |= 0x1000;
 	
 #else
-	uint8_t nop;
+	volatile uint8_t nop = 0;
 	for(int i=0; i<12; i++) {
 		Num<<=1;
 		digitalWrite(_dclk,HIGH);//DCLK=1; _nop_();_nop_();_nop_();
